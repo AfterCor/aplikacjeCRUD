@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Szczegóły produktu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/products}">Produkty</a>
+</nav>
+
+<h1>Szczegóły produktu</h1>
+
+<p>Id: <span th:text="${product.id}"></span></p>
+<p>Nazwa: <span th:text="${product.name}"></span></p>
+<p>Waga [kg]: <span th:text="${product.weight}"></span></p>
+<p>Cena [PLN]: <span th:text="${product.price}"></span></p>
+<p>Kategoria: <span th:text="${product.category}"></span></p>
+
+<a th:href="@{/products}">Powrót do listy</a>
+
+</body>
+</html>

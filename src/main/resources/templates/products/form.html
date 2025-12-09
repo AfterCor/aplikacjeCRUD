@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz produktu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/products}">Produkty</a>
+</nav>
+
+<h1 th:text="${product.id} != null ? 'Edycja produktu' : 'Nowy produkt'"></h1>
+
+<form th:action="${product.id} != null ? @{|/products/${product.id}|} : @{/products}"
+      th:object="${product}"
+      method="post">
+    <label>Nazwa:
+        <input type="text" th:field="*{name}">
+    </label><br>
+    <label>Waga [kg]:
+        <input type="number" step="0.01" th:field="*{weight}">
+    </label><br>
+    <label>Cena [PLN]:
+        <input type="number" step="0.01" th:field="*{price}">
+    </label><br>
+    <label>Kategoria:
+        <input type="text" th:field="*{category}">
+    </label><br>
+    <button type="submit">Zapisz</button>
+</form>
+
+</body>
+</html>
