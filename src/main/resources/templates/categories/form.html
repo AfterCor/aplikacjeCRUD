@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz kategorii</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/products}">Produkty</a>
+    <a th:href="@{/categories}">Kategorie</a>
+</nav>
+
+<h1 th:text="${category.id} != null ? 'Edycja kategorii' : 'Nowa kategoria'"></h1>
+
+<form th:action="${category.id} != null ? @{|/categories/${category.id}|} : @{/categories}"
+      th:object="${category}"
+      method="post">
+
+    <label>Nazwa kategorii:
+        <input type="text" th:field="*{name}" required>
+    </label><br>
+
+    <label>Kod:
+        <input type="text" th:field="*{code}" required>
+    </label><br>
+
+    <button type="submit">Zapisz</button>
+</form>
+
+</body>
+</html>

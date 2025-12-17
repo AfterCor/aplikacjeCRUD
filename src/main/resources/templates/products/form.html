@@ -9,6 +9,7 @@
 
 <nav>
     <a th:href="@{/products}">Produkty</a>
+    <a th:href="@{/categories}">Kategorie</a>
 </nav>
 
 <h1 th:text="${product.id} != null ? 'Edycja produktu' : 'Nowy produkt'"></h1>
@@ -16,18 +17,34 @@
 <form th:action="${product.id} != null ? @{|/products/${product.id}|} : @{/products}"
       th:object="${product}"
       method="post">
-    <label>Nazwa:
-        <input type="text" th:field="*{name}">
+
+    <label>Nazwa produktu:
+        <input type="text" th:field="*{name}" required>
     </label><br>
+
     <label>Waga [kg]:
-        <input type="number" step="0.01" th:field="*{weight}">
+        <input type="number" step="0.01" th:field="*{weight}" required>
     </label><br>
+
     <label>Cena [PLN]:
-        <input type="number" step="0.01" th:field="*{price}">
+        <input type="number" step="0.01" th:field="*{price}" required>
     </label><br>
+
+    <label>Indeks produktu:
+        <input type="number" step="1" th:field="*{productIndex}" required>
+    </label><br>
+
     <label>Kategoria:
-        <input type="text" th:field="*{category}">
+        <select th:field="*{category.id}" required>
+            <option value="" disabled
+                    th:selected="${product.category == null}">-- wybierz --</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c.id}"
+                    th:text="${c.name}">
+            </option>
+        </select>
     </label><br>
+
     <button type="submit">Zapisz</button>
 </form>
 

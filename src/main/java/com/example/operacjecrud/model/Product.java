@@ -1,61 +1,36 @@
 package com.example.operacjecrud.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Product {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
     private double weight;
     private double price;
-    private String category;
+    private int productIndex;
 
-    public Product() {
-    }
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "category_id")
+    private Category category;
 
-    public Product(Long id, String name, double weight, double price, String category) {
-        this.id = id;
-        this.name = name;
-        this.weight = weight;
-        this.price = price;
-        this.category = category;
-    }
+    public Product() {}
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public double getWeight() { return weight; }
+    public double getPrice() { return price; }
+    public int getProductIndex() { return productIndex; }
+    public Category getCategory() { return category; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public double getWeight() {
-        return weight;
-    }
-
-    public void setWeight(double weight) {
-        this.weight = weight;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
+    public void setId(Long id) { this.id = id; }
+    public void setName(String name) { this.name = name; }
+    public void setWeight(double weight) { this.weight = weight; }
+    public void setPrice(double price) { this.price = price; }
+    public void setProductIndex(int productIndex) { this.productIndex = productIndex; }
+    public void setCategory(Category category) { this.category = category; }
 }

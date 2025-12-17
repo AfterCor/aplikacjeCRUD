@@ -1,43 +1,22 @@
 package com.example.operacjecrud.service;
 
 import com.example.operacjecrud.model.Product;
+import com.example.operacjecrud.repo.ProductRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ProductService {
 
-    private final List<Product> products = new ArrayList<>();
-    private long nextId = 1;
+    private final ProductRepository repo;
 
-    public List<Product> findAll() {
-        return products;
+    public ProductService(ProductRepository repo) {
+        this.repo = repo;
     }
 
-    public Product findById(long id) {
-        return products.stream()
-                .filter(p -> p.getId() == id)
-                .findFirst()
-                .orElseThrow();
-    }
-
-    public Product add(Product product) {
-        product.setId(nextId++);
-        products.add(product);
-        return product;
-    }
-
-    public void update(long id, Product updated) {
-        Product p = findById(id);
-        p.setName(updated.getName());
-        p.setWeight(updated.getWeight());
-        p.setPrice(updated.getPrice());
-        p.setCategory(updated.getCategory());
-    }
-
-    public void delete(long id) {
-        products.removeIf(p -> p.getId() == id);
-    }
+    public List<Product> findAll() { return repo.findAll(); }
+    public Product findById(long id) { return repo.findById(id).orElseThrow(); }
+    public Product save(Product p) { return repo.save(p); }
+    public void delete(long id) { repo.deleteById(id); }
 }

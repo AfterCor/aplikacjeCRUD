@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabela kategorii</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/products}">Produkty</a>
+    <a th:href="@{/categories}">Kategorie</a>
+</nav>
+
+<h1>Tabela kategorii</h1>
+
+<a th:href="@{/categories/new}">Dodaj kategorię</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Nazwa kategorii</th>
+        <th>Kod</th>
+        <th>Akcja</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${categories}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.code}"></td>
+        <td>
+            <a th:href="@{|/categories/${c.id}/edit|}">Edycja</a>
+
+            <form th:action="@{|/categories/${c.id}/delete|}" method="post" style="display:inline">
+                <button type="submit"
+                        onclick="return confirm('Usunięcie kategorii usunie też produkty z tej kategorii. Kontynuować?')">
+                    Usuwanie
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
