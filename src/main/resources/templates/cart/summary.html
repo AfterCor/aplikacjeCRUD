@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Koszyk</title>
+    <link rel="stylesheet" href="/app.css"/>
+</head>
+<body>
+<div class="container">
+    <header class="topbar">
+        <div class="brand">OperacjeCRUD • Koszyk</div>
+        <nav class="nav">
+            <a class="nav__link" href="/shop">← Sklep</a>
+            <a class="nav__link nav__link--danger" href="/logout">Wyloguj</a>
+        </nav>
+    </header>
+
+    <main class="card">
+        <h1 class="h1">Podsumowanie koszyka</h1>
+
+        <div th:if="${#lists.isEmpty(lines)}" class="msg msg--info">
+            Koszyk jest pusty.
+        </div>
+
+        <div th:if="${!#lists.isEmpty(lines)}" class="table-wrap">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produkt</th>
+                    <th>Cena</th>
+                    <th>Ilość</th>
+                    <th>Wartość</th>
+                    <th>Akcje</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="l : ${lines}">
+                    <td th:text="${l.productId}">1</td>
+                    <td th:text="${l.label}">Produkt</td>
+                    <td>
+                        <span th:if="${l.hasPrice}" th:text="${l.price}">0</span>
+                        <span th:if="${!l.hasPrice}">—</span>
+                    </td>
+                    <td th:text="${l.qty}">1</td>
+                    <td>
+                        <span th:if="${l.hasLineTotal}" th:text="${l.lineTotal}">0</span>
+                        <span th:if="${!l.hasLineTotal}">—</span>
+                    </td>
+                    <td class="row-actions">
+                        <form th:action="@{'/cart/inc/' + ${l.productId}}" method="post">
+                            <button class="btn btn--small" type="submit">+</button>
+                        </form>
+                        <form th:action="@{'/cart/dec/' + ${l.productId}}" method="post">
+                            <button class="btn btn--small" type="submit">−</button>
+                        </form>
+                        <form th:action="@{'/cart/remove/' + ${l.productId}}" method="post">
+                            <button class="btn btn--small btn--danger" type="submit">Usuń</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary" th:if="${!#lists.isEmpty(lines)}">
+            <div>Łączna ilość: <strong th:text="${totalQty}">0</strong></div>
+
+            <div th:if="${total != null}">
+                Wartość zamówienia: <strong th:text="${total}">0</strong>
+            </div>
+
+            <div th:if="${total == null}" class="muted">
+                Nie mogę policzyć sumy (brak cen w modelu produktu).
+            </div>
+        </div>
+
+        <div class="actions" th:if="${!#lists.isEmpty(lines)}">
+            <form action="/cart/clear" method="post">
+                <button class="btn btn--ghost btn--danger" type="submit">Wyczyść koszyk</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

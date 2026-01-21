@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Logowanie</title>
+    <link rel="stylesheet" href="/app.css"/>
+</head>
+<body>
+<div class="container">
+    <header class="topbar">
+        <div class="brand">OperacjeCRUD • Koszyk</div>
+    </header>
+
+    <main class="card">
+        <h1 class="h1">Zaloguj się</h1>
+
+        <div class="hint">
+            <div><strong>ADMIN:</strong> admin / admin123</div>
+            <div><strong>USER:</strong> user / user123</div>
+        </div>
+
+        <div class="msg msg--ok" th:if="${param.logout}">Wylogowano ✅</div>
+        <div class="msg msg--err" th:if="${param.error}">Błędny login lub hasło ❌</div>
+
+        <form class="form" method="post" action="/login">
+            <label class="label">
+                Login
+                <input class="input" type="text" name="username" required/>
+            </label>
+
+            <label class="label">
+                Hasło
+                <input class="input" type="password" name="password" required/>
+            </label>
+
+            <button class="btn btn--primary" type="submit">Zaloguj</button>
+        </form>
+    </main>
+</div>
+</body>
+</html>

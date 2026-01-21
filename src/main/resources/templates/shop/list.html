@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Sklep</title>
+    <link rel="stylesheet" href="/app.css"/>
+</head>
+<body>
+<div class="container">
+    <header class="topbar">
+        <div class="brand">OperacjeCRUD • Sklep</div>
+        <nav class="nav">
+            <a class="nav__link" href="/shop">Sklep</a>
+            <a class="nav__link" href="/cart">Koszyk (<span th:text="${cartCount}">0</span>)</a>
+            <a class="nav__link" href="/products">Produkty (ADMIN)</a>
+            <a class="nav__link" href="/categories">Kategorie (ADMIN)</a>
+            <a class="nav__link nav__link--danger" href="/logout">Wyloguj</a>
+        </nav>
+    </header>
+
+    <main class="card">
+        <h1 class="h1">Tabela produktów</h1>
+        <p class="sub">Możesz tylko dodawać do koszyka.</p>
+
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nazwa</th>
+                    <th>Cena</th>
+                    <th>Akcja</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${products}">
+                    <td th:text="${p.id}">1</td>
+                    <td th:text="${p.label}">Produkt</td>
+                    <td>
+                        <span th:if="${p.hasPrice}" th:text="${p.price}">0</span>
+                        <span th:if="${!p.hasPrice}">—</span>
+                    </td>
+                    <td>
+                        <form th:action="@{'/cart/add/' + ${p.id}}" method="post">
+                            <button class="btn btn--primary" type="submit">Dodaj</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions">
+            <a class="btn btn--ghost" href="/cart">Przejdź do podsumowania →</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>
